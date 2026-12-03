@@ -1,0 +1,14 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.error-page {
+  padding-block: sp(8);
+  text-align: center;
+
+  &__code {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin: 0;
+  }
+}

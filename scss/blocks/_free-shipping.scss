@@ -1,0 +1,28 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.free-shipping {
+  &__text {
+    margin-bottom: sp(2);
+    font-size: 0.92rem;
+  }
+
+  &__bar {
+    height: 0.45rem;
+    border-radius: 999px;
+    background: $line;
+    overflow: hidden;
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent);
+    transition: width 0.4s $ease;
+  }
+
+  &--done &__fill {
+    background: $success;
+  }
+}

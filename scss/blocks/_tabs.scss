@@ -1,0 +1,26 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: sp(1);
+  padding: sp(1);
+  border-radius: var(--radius);
+  background: #e6e8ee;
+
+  &__link {
+    padding: sp(1) sp(3);
+    border-radius: 6px;
+    color: $ink-soft;
+    font-size: 0.9rem;
+    text-decoration: none;
+
+    &--active {
+      background: $surface;
+      color: $ink;
+      font-weight: 600;
+      box-shadow: $shadow-sm;
+    }
+  }
+}

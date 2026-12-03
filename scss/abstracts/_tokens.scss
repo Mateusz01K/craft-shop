@@ -1,0 +1,42 @@
+// Project constants. Brand colours, font and corner radius come from CSS variables (theme editor);
+// these are the values that do not depend on the shop theme.
+
+$breakpoints: (
+  sm: 560px,
+  md: 820px,
+  lg: 1100px,
+);
+
+$space: (
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.5rem,
+  6: 2rem,
+  7: 3rem,
+  8: 4rem,
+);
+
+$ink: #1d1d1b;
+$ink-soft: #5b5a55;
+$ink-muted: #8a8880;
+$line: #e4e0d8;
+$surface: #ffffff;
+$success: #2e7d4f;
+$warning: #b7791f;
+$danger: #b4372f;
+$info: #2f6690;
+
+$container: 1180px;
+$shadow-sm: 0 1px 2px rgb(0 0 0 / 6%), 0 1px 1px rgb(0 0 0 / 4%);
+$shadow-lg: 0 12px 40px rgb(0 0 0 / 18%);
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+// Order status colours in the admin
+$statuses: (
+  new: $info,
+  paid: $warning,
+  shipped: $success,
+  cancelled: $ink-muted,
+);

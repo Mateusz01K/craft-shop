@@ -1,0 +1,9 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.related {
+  &__title {
+    font-size: 1.4rem;
+    margin-bottom: sp(4);
+  }
+}

@@ -1,0 +1,24 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: sp(2);
+  margin: 0;
+
+  &__current {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  &__old {
+    color: $ink-muted;
+    font-size: 0.9rem;
+  }
+
+  &--promo &__current {
+    color: var(--color-accent);
+  }
+}

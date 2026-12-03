@@ -1,0 +1,23 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.thanks {
+  max-width: 640px;
+  margin: sp(7) auto;
+
+  &__eyebrow {
+    color: $success;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+  }
+
+  &__title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+  }
+
+  &__payment {
+    margin-block: sp(5);
+  }
+}

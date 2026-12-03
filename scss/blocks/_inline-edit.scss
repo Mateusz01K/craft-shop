@@ -1,0 +1,54 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+// Editing in a table cell: the value button turns into an input on click.
+.inline-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: sp(1);
+
+  &__value {
+    padding: sp(1) sp(2);
+    border: 1px dashed transparent;
+    border-radius: 5px;
+    background: none;
+    font-variant-numeric: tabular-nums;
+    cursor: text;
+
+    &:hover {
+      border-color: $line;
+      background: #f6f7f9;
+    }
+  }
+
+  &__input {
+    width: 6.5rem;
+    padding: sp(1) sp(2);
+    border: 1px solid var(--color-primary);
+    border-radius: 5px;
+    text-align: right;
+  }
+
+  &--warning &__value {
+    color: $warning;
+    font-weight: 700;
+  }
+
+  &--saving {
+    opacity: 0.5;
+  }
+
+  &--saved &__value {
+    animation: saved-flash 1.2s ease;
+  }
+
+  &--error &__input {
+    border-color: $danger;
+  }
+}
+
+@keyframes saved-flash {
+  0% {
+    background: color-mix(in srgb, #{$success} 30%, white);
+  }
+}

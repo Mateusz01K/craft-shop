@@ -1,0 +1,22 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.status-select {
+  padding: sp(1) sp(2);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  @each $name, $color in $statuses {
+    &--#{$name} {
+      background: color-mix(in srgb, #{$color} 14%, white);
+      color: $color;
+    }
+  }
+
+  &--busy {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,24 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.stock-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    padding-block: sp(2);
+    border-bottom: 1px solid $line;
+  }
+
+  &__qty {
+    color: $warning;
+    font-weight: 600;
+
+    &--out {
+      color: $danger;
+    }
+  }
+}

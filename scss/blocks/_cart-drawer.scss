@@ -1,0 +1,93 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.cart-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 35%);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  &__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(420px, 100%);
+    background: var(--color-bg);
+    box-shadow: $shadow-lg;
+    transform: translateX(100%);
+    transition: transform 0.3s $ease;
+  }
+
+  &--open &__overlay {
+    opacity: 1;
+  }
+
+  &--open &__panel {
+    transform: none;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: sp(4) sp(5);
+    border-bottom: 1px solid $line;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  &__close {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.6rem;
+    cursor: pointer;
+
+    &:hover {
+      background: rgb(0 0 0 / 6%);
+    }
+  }
+
+  &__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: sp(4);
+    padding: sp(4) sp(5);
+    overflow-y: auto;
+  }
+
+  &__loading,
+  &__empty {
+    color: $ink-soft;
+  }
+
+  &__footer {
+    display: grid;
+    gap: sp(2);
+    margin-top: auto;
+    padding-top: sp(4);
+    border-top: 1px solid $line;
+  }
+
+  &__sum {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+  }
+}

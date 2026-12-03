@@ -1,0 +1,14 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.empty-state {
+  padding: sp(7) sp(5);
+  border: 1px dashed $line;
+  border-radius: var(--radius);
+  text-align: center;
+
+  &__text {
+    color: $ink-soft;
+    margin-bottom: sp(4);
+  }
+}

@@ -1,0 +1,83 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+// Developer bar: it ignores the shop theme on purpose, so it always looks the same.
+.dev-bar {
+  position: fixed;
+  right: sp(3);
+  bottom: sp(3);
+  z-index: 90;
+  max-width: calc(100% - 1.5rem);
+  max-height: 70vh;
+  overflow: auto;
+  border-radius: 8px;
+  background: #16181d;
+  color: #d6d9e0;
+  font: 12px/1.5 Consolas, 'Cascadia Code', monospace;
+  box-shadow: $shadow-lg;
+
+  &__summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: sp(1) sp(3);
+    padding: sp(2) sp(3);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: 'PHP';
+      padding: 0 sp(1);
+      border-radius: 3px;
+      background: #7a86b8;
+      color: #16181d;
+      font-weight: 700;
+    }
+  }
+
+  &__item:first-child {
+    color: #9fd3a8;
+  }
+
+  &__panel {
+    display: grid;
+    gap: sp(4);
+    padding: sp(3);
+    border-top: 1px solid #2a2e37;
+
+    @include from(lg) {
+      grid-template-columns: 1fr 1fr;
+      width: 1000px;
+    }
+  }
+
+  &__heading {
+    margin-bottom: sp(2);
+    font-size: 12px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__list {
+    margin: 0;
+    padding-left: sp(5);
+
+    li {
+      margin-bottom: sp(1);
+    }
+  }
+
+  code {
+    color: #f0c674;
+    word-break: break-word;
+  }
+
+  &__time,
+  &__note {
+    color: #7d8494;
+  }
+}

@@ -1,0 +1,37 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.cart-summary {
+  display: grid;
+  gap: sp(3);
+  padding: sp(5);
+  border-radius: var(--radius);
+  background: $surface;
+  box-shadow: $shadow-sm;
+
+  @include from(lg) {
+    position: sticky;
+    top: 6rem;
+  }
+
+  &__list {
+    margin: 0;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    padding-block: sp(2);
+    border-bottom: 1px solid $line;
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    &--muted dd {
+      color: $ink-soft;
+      font-weight: 400;
+    }
+  }
+}

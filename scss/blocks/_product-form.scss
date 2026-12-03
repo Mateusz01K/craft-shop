@@ -1,0 +1,42 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.product-form {
+  display: grid;
+  gap: sp(5);
+  align-items: start;
+
+  @include from(lg) {
+    grid-template-columns: 1fr 300px;
+  }
+
+  &__row {
+    display: grid;
+    gap: 0 sp(4);
+
+    @include from(sm) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__side {
+    display: grid;
+    gap: sp(2);
+  }
+
+  &__preview {
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    background:
+      radial-gradient(circle at 50% 52%, hsl(var(--hue) 40% 30%) 0 12%, transparent 12.5%),
+      radial-gradient(circle at 50% 52%, hsl(var(--hue) 45% 78%) 0 30%, transparent 30.5%),
+      radial-gradient(circle at 50% 52%, hsl(var(--hue) 38% 46%) 0 45%, transparent 45.5%),
+      hsl(var(--hue) 35% 90%);
+  }
+
+  &__back {
+    display: block;
+    margin-top: sp(2);
+    font-size: 0.9rem;
+  }
+}

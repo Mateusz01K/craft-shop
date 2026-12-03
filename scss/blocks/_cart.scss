@@ -1,0 +1,12 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.cart {
+  display: grid;
+  gap: sp(6);
+  align-items: start;
+
+  @include from(lg) {
+    grid-template-columns: 1fr 340px;
+  }
+}

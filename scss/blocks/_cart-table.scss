@@ -1,0 +1,99 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  &__head {
+    padding: sp(2) sp(3);
+    border-bottom: 1px solid $line;
+    color: $ink-muted;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+
+    &--right {
+      text-align: right;
+    }
+  }
+
+  &__row {
+    border-bottom: 1px solid $line;
+  }
+
+  &__cell {
+    padding: sp(4) sp(3);
+    vertical-align: middle;
+
+    &--product {
+      display: flex;
+      align-items: center;
+      gap: sp(3);
+    }
+
+    &--total {
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+  }
+
+  &__image {
+    flex-shrink: 0;
+    border-radius: calc(var(--radius) * 0.6);
+  }
+
+  &__name {
+    display: block;
+    color: $ink;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  &__variant {
+    font-size: 0.85rem;
+    color: $ink-soft;
+  }
+
+  &__remove {
+    border: 0;
+    background: none;
+    color: $ink-muted;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+      color: $danger;
+    }
+  }
+
+  // On a phone each table row turns into a card with labels from data-label
+  @include until(md) {
+    thead {
+      @include visually-hidden;
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding-block: sp(3);
+    }
+
+    &__cell {
+      padding: sp(1) 0;
+
+      &--product {
+        grid-column: 1 / -1;
+      }
+
+      &[data-label]::before {
+        content: attr(data-label) ': ';
+        color: $ink-muted;
+        font-size: 0.85rem;
+      }
+    }
+  }
+}

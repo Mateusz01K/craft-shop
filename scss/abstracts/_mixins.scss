@@ -1,0 +1,42 @@
+@use 'sass:map';
+@use 'tokens' as *;
+
+/// Spacing from the scale: sp(4) = 1rem
+@function sp($step) {
+  @return map.get($space, $step);
+}
+
+/// Media query from a breakpoint up: @include from(md) { ... }
+@mixin from($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin until($name) {
+  @media (max-width: map.get($breakpoints, $name) - 1px) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// A lightly tinted theme colour (works with CSS variables because the browser computes it)
+@function tint($var, $percent) {
+  @return color-mix(in srgb, var(#{$var}) #{$percent}, white);
+}

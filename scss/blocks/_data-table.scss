@@ -1,0 +1,87 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--radius);
+  background: $surface;
+  box-shadow: $shadow-sm;
+  font-size: 0.95rem;
+
+  .panel & {
+    box-shadow: none;
+  }
+
+  &__head {
+    padding: sp(3) sp(4);
+    border-bottom: 1px solid $line;
+    color: $ink-muted;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+
+    &--right {
+      text-align: right;
+    }
+  }
+
+  &__row {
+    border-bottom: 1px solid $line;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:hover {
+      background: #fafbfc;
+    }
+
+    &--muted {
+      color: $ink-muted;
+
+      .data-table__thumb {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  &__cell {
+    padding: sp(3) sp(4);
+    vertical-align: middle;
+
+    &--right {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    &--product {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: sp(1) sp(3);
+    }
+  }
+
+  &__thumb {
+    border-radius: 6px;
+  }
+
+  &__meta {
+    display: block;
+    color: $ink-muted;
+    font-size: 0.82rem;
+  }
+
+  &__cell--product &__meta {
+    flex-basis: 100%;
+    padding-left: calc(40px + #{sp(3)});
+  }
+
+  @include until(md) {
+    display: block;
+    overflow-x: auto;
+  }
+}

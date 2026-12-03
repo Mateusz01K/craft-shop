@@ -1,0 +1,20 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.perks {
+  display: grid;
+  gap: sp(2);
+  margin: sp(5) 0 0;
+  padding: sp(4);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-primary) 7%, var(--color-bg));
+  list-style: none;
+  font-size: 0.95rem;
+
+  &__item::before {
+    content: '✓';
+    margin-right: sp(2);
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+}

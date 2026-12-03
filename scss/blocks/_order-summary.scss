@@ -1,0 +1,63 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.order-summary {
+  display: grid;
+  gap: sp(4);
+  padding: sp(5);
+  border-radius: var(--radius);
+  background: $surface;
+  box-shadow: $shadow-sm;
+
+  &__title {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  &__items {
+    display: grid;
+    gap: sp(2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.92rem;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    gap: sp(3);
+  }
+
+  &__totals {
+    margin: 0;
+    border-top: 1px solid $line;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    padding-block: sp(2);
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    &--total {
+      border-top: 1px solid $line;
+      font-size: 1.2rem;
+
+      dd {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  &__note {
+    margin: 0;
+    font-size: 0.82rem;
+    color: $ink-muted;
+    text-align: center;
+  }
+}

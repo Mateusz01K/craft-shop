@@ -1,0 +1,7 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.admin-stack {
+  display: grid;
+  gap: sp(5);
+}

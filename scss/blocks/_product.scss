@@ -1,0 +1,89 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.product {
+  display: grid;
+  gap: sp(6);
+  margin-bottom: sp(7);
+
+  @include from(md) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  &__media {
+    position: relative;
+    border-radius: calc(var(--radius) * 1.5);
+    overflow: hidden;
+    box-shadow: $shadow-sm;
+
+    @include from(md) {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  &__image {
+    width: 100%;
+  }
+
+  &__badge {
+    position: absolute;
+    top: sp(4);
+    left: sp(4);
+    display: var(--badge-display);
+    font-size: 1rem;
+  }
+
+  &__category {
+    margin-bottom: sp(1);
+    color: $ink-muted;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &__name {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    letter-spacing: -0.02em;
+  }
+
+  .price__current {
+    font-size: 1.6rem;
+  }
+
+  &__stock {
+    margin-block: sp(3) sp(5);
+    color: $success;
+    font-weight: 600;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 0.6rem;
+      height: 0.6rem;
+      margin-right: sp(2);
+      border-radius: 50%;
+      background: currentcolor;
+    }
+
+    &--low {
+      color: $warning;
+    }
+
+    &--out {
+      color: $danger;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: sp(3);
+    margin-bottom: sp(5);
+  }
+
+  &__description {
+    color: $ink-soft;
+  }
+}

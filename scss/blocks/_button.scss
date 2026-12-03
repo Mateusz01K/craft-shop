@@ -1,0 +1,74 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: sp(2);
+  min-height: 2.75rem;
+  padding: sp(2) sp(5);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: $surface;
+  color: $ink;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s, opacity 0.15s;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled,
+  &--loading {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--color-primary) 85%, black);
+    }
+  }
+
+  &--accent {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+
+    &:hover {
+      background: color-mix(in srgb, var(--color-accent) 85%, black);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    border-color: $line;
+
+    &:hover {
+      border-color: $ink-muted;
+      background: rgb(0 0 0 / 3%);
+    }
+  }
+
+  &--small {
+    min-height: 2.25rem;
+    padding: sp(1) sp(3);
+    font-size: 0.9rem;
+  }
+
+  &--large {
+    min-height: 3.25rem;
+    padding-inline: sp(6);
+    font-size: 1.05rem;
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+}

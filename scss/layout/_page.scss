@@ -1,0 +1,17 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.main {
+  min-height: 60vh;
+}
+
+// Theme editor preview: no sticky header and no footer links to the admin
+.page--preview {
+  .header {
+    position: static;
+  }
+
+  .footer__links {
+    display: none;
+  }
+}

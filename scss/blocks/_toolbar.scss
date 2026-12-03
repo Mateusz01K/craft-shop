@@ -1,0 +1,17 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: sp(3);
+  margin-bottom: sp(4);
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: sp(2);
+  }
+}

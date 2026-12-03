@@ -1,0 +1,15 @@
+{
+  "name": "craft-shop",
+  "private": true,
+  "description": "SASS styles and the jQuery library for Craft Shop",
+  "scripts": {
+    "css": "sass scss/main.scss public/assets/css/app.css --style=compressed --no-source-map",
+    "css:watch": "sass scss/main.scss public/assets/css/app.css --watch --embed-source-map",
+    "vendor": "node -e \"require('fs').copyFileSync('node_modules/jquery/dist/jquery.min.js', 'public/assets/vendor/jquery.min.js')\"",
+    "build": "npm run vendor && npm run css"
+  },
+  "devDependencies": {
+    "jquery": "^3.8.0",
+    "sass": "^1.83.0"
+  }
+}

@@ -1,0 +1,67 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: var(--radius);
+  background: $surface;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+  transition: box-shadow 0.2s $ease, transform 0.2s $ease;
+
+  &:hover {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+    transform: translateY(-2px);
+  }
+
+  &__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 1;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__badge {
+    position: absolute;
+    top: sp(3);
+    left: sp(3);
+    // Sale badges can be turned off in the theme editor
+    display: var(--badge-display);
+
+    &--always {
+      display: inline-flex;
+    }
+  }
+
+  &__name {
+    margin: sp(3) sp(4) sp(1);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: sp(2);
+    margin-top: auto;
+    padding: sp(2) sp(4) sp(4);
+  }
+
+  &--unavailable &__image {
+    filter: grayscale(0.8);
+    opacity: 0.6;
+  }
+}

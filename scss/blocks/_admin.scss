@@ -1,0 +1,72 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+// The seller admin has fixed colours, independent of the shop theme.
+.admin {
+  --color-primary: #2d4a8a;
+  --color-on-primary: #ffffff;
+  --color-bg: #f4f5f8;
+  --radius: 8px;
+
+  display: grid;
+  min-height: 100vh;
+
+  @include from(md) {
+    grid-template-columns: 230px 1fr;
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: sp(5);
+    padding: sp(5) sp(4);
+    background: #1c2333;
+    color: #c9cfdc;
+
+    @include from(md) {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+  }
+
+  &__brand {
+    display: grid;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  &__brand-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  &__brand-label {
+    font-size: 0.8rem;
+    color: #8c96ab;
+  }
+
+  &__sidebar-footer {
+    display: grid;
+    gap: sp(1);
+    margin-top: auto;
+  }
+
+  &__main {
+    min-width: 0;
+    padding: sp(5) sp(4) sp(8);
+
+    @include from(md) {
+      padding: sp(6) sp(7) sp(8);
+    }
+  }
+
+  &__header {
+    margin-bottom: sp(5);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.7rem;
+  }
+}

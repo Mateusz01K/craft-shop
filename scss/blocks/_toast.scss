@@ -1,0 +1,28 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: sp(5);
+  z-index: 60;
+  max-width: calc(100% - 2rem);
+  padding: sp(3) sp(5);
+  border-radius: var(--radius);
+  background: $ink;
+  color: #fff;
+  box-shadow: $shadow-lg;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 1rem);
+  transition: opacity 0.2s, transform 0.25s $ease;
+
+  &--visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  &--error {
+    background: $danger;
+  }
+}

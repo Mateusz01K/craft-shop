@@ -1,0 +1,90 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.theme-editor {
+  display: grid;
+  gap: sp(5);
+  align-items: start;
+
+  @include from(lg) {
+    grid-template-columns: 360px 1fr;
+  }
+
+  &__group {
+    margin: 0 0 sp(4);
+    padding: 0 0 sp(2);
+    border: 0;
+    border-bottom: 1px solid $line;
+  }
+
+  &__legend {
+    margin-bottom: sp(3);
+    font-weight: 700;
+  }
+
+  &__colors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: sp(3);
+    margin-bottom: sp(4);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: sp(2);
+  }
+
+  &__status {
+    flex-basis: 100%;
+    margin: 0;
+    color: $warning;
+    font-size: 0.88rem;
+
+    &--saved {
+      color: $success;
+    }
+  }
+
+  &__preview {
+    border-radius: var(--radius);
+    background: #dde0e7;
+    overflow: hidden;
+
+    @include from(lg) {
+      position: sticky;
+      top: sp(4);
+    }
+  }
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: sp(2) sp(3);
+    background: #1c2333;
+    color: #c9cfdc;
+  }
+
+  &__toolbar-label {
+    font-size: 0.85rem;
+  }
+
+  &__frame-wrap {
+    display: flex;
+    justify-content: center;
+    padding: sp(3);
+  }
+
+  &__frame {
+    width: 100%;
+    height: 78vh;
+    border: 0;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: $shadow-sm;
+    transition: width 0.3s $ease;
+  }
+}

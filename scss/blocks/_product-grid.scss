@@ -1,0 +1,20 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: sp(4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include from(lg) {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    gap: sp(5);
+  }
+
+  &__item {
+    display: flex;
+  }
+}

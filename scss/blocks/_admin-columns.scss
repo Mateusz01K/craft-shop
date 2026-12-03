@@ -1,0 +1,16 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.admin-columns {
+  display: grid;
+  gap: sp(5);
+  align-items: start;
+
+  @include from(lg) {
+    grid-template-columns: 1fr 1fr;
+
+    &--wide-left {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.notice {
+  margin-block: sp(4);
+  padding: sp(3) sp(4);
+  border-left: 4px solid currentcolor;
+  border-radius: calc(var(--radius) * 0.6);
+  background: $surface;
+  box-shadow: $shadow-sm;
+
+  &--success {
+    color: $success;
+  }
+
+  &--error {
+    color: $danger;
+  }
+
+  &--info {
+    color: $info;
+  }
+
+  strong {
+    color: $ink;
+  }
+}

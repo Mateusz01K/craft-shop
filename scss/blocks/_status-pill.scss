@@ -1,0 +1,17 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.status-pill {
+  display: inline-block;
+  padding: 0.1rem sp(2);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  @each $name, $color in $statuses {
+    &--#{$name} {
+      background: color-mix(in srgb, #{$color} 14%, white);
+      color: $color;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: sp(2);
+  margin-bottom: sp(4);
+  cursor: pointer;
+
+  &__input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--color-primary);
+  }
+}

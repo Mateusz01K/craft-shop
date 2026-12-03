@@ -1,0 +1,21 @@
+# Shop: http://localhost:8380   Admin: http://localhost:8380/admin (password: demo123)
+# Start: docker compose up --build -d   Tests: docker compose exec app php tests/run.php
+
+services:
+  app:
+    build: ./docker
+    ports:
+      - "8380:80"
+    environment:
+      APP_DEBUG: "1"
+      DB_PATH: /var/lib/craft-shop/craft-shop.sqlite
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-demo123}
+      BASE_URL: http://localhost:8380
+    volumes:
+      # The code is mounted, so PHP, CSS and JS changes show up after a page refresh.
+      - ./:/var/www/html
+      - craft-shop-data:/var/lib/craft-shop
+    restart: unless-stopped
+
+volumes:
+  craft-shop-data:

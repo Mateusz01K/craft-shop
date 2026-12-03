@@ -1,0 +1,17 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: sp(2) sp(4);
+  margin: 0;
+
+  dt {
+    color: $ink-soft;
+  }
+
+  dd {
+    margin: 0;
+  }
+}

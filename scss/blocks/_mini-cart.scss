@@ -1,0 +1,48 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.mini-cart {
+  display: grid;
+  gap: sp(4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: sp(3);
+    align-items: start;
+  }
+
+  &__image {
+    border-radius: calc(var(--radius) * 0.6);
+  }
+
+  &__info {
+    display: grid;
+    gap: sp(1);
+    justify-items: start;
+  }
+
+  &__name {
+    color: $ink;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.3;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__variant {
+    font-size: 0.85rem;
+    color: $ink-soft;
+  }
+
+  &__total {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}

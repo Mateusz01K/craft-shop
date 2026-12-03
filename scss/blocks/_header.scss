@@ -1,0 +1,63 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $line;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'logo cart'
+      'search search';
+    align-items: center;
+    gap: sp(3) sp(4);
+    padding-block: sp(3);
+
+    @include from(md) {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: 'logo search cart';
+      gap: sp(6);
+    }
+  }
+
+  &__logo {
+    grid-area: logo;
+    display: flex;
+    flex-direction: column;
+    color: $ink;
+    text-decoration: none;
+  }
+
+  &__name {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-primary);
+  }
+
+  &__tagline {
+    font-size: 0.8rem;
+    color: $ink-soft;
+  }
+
+  &__search {
+    grid-area: search;
+
+    @include from(md) {
+      max-width: 420px;
+      justify-self: center;
+      width: 100%;
+    }
+  }
+
+  &__cart {
+    grid-area: cart;
+  }
+}
+

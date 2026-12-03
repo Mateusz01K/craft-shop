@@ -1,0 +1,29 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.stat-card {
+  display: grid;
+  gap: sp(1);
+  padding: sp(4) sp(5);
+  border-radius: var(--radius);
+  background: $surface;
+  box-shadow: $shadow-sm;
+  color: $ink;
+  text-decoration: none;
+  transition: box-shadow 0.15s;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  }
+
+  &__label {
+    color: $ink-soft;
+    font-size: 0.9rem;
+  }
+
+  &__value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}

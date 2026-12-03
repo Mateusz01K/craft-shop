@@ -1,0 +1,33 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.footer {
+  margin-top: sp(8);
+  border-top: 1px solid $line;
+  font-size: 0.9rem;
+  color: $ink-soft;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: sp(3);
+    padding-block: sp(5);
+  }
+
+  &__text {
+    margin: 0;
+  }
+
+  &__links {
+    display: flex;
+    gap: sp(4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    color: inherit;
+  }
+}
